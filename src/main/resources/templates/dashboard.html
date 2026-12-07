@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tổng quan — Book &amp; Study Store REST API</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link th:href="@{/css/dashboard.css}" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <div class="brand"><i class="bi bi-journal-code text-info me-2"></i>BookShop API</div>
+        <nav class="nav flex-column">
+            <a class="nav-link active" th:href="@{/}"><i class="bi bi-speedometer2"></i> Tổng quan</a>
+            <a class="nav-link" th:href="@{/manage/categories}"><i class="bi bi-collection"></i> Danh mục (AJAX)</a>
+            <a class="nav-link" th:href="@{/manage/products}"><i class="bi bi-bag-check"></i> Sản phẩm (AJAX)</a>
+            <a class="nav-link text-warning" th:href="@{/swagger-ui/index.html}" target="_blank">
+                <i class="bi bi-braces-asterisk"></i> Swagger 3 UI
+            </a>
+        </nav>
+    </aside>
+
+    <main class="app-content">
+        <div class="mb-4">
+            <h2 class="fw-bold mb-1">Bảng điều khiển RESTful API &amp; AJAX</h2>
+            <p class="text-muted mb-0">Hệ thống quản lý Danh mục &amp; Sản phẩm (Spring Boot 3 + OpenAPI 3 + jQuery AJAX)</p>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted fw-semibold">Tổng Danh Mục</span>
+                        <i class="bi bi-collection fs-3 text-primary"></i>
+                    </div>
+                    <h2 class="fw-bold mb-3" id="statCategories">—</h2>
+                    <a th:href="@{/manage/categories}" class="btn btn-sm btn-outline-primary">Quản lý danh mục</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted fw-semibold">Tổng Sản Phẩm</span>
+                        <i class="bi bi-bag-check fs-3 text-success"></i>
+                    </div>
+                    <h2 class="fw-bold mb-3" id="statProducts">—</h2>
+                    <a th:href="@{/manage/products}" class="btn btn-sm btn-outline-success">Quản lý sản phẩm</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted fw-semibold">Tài Liệu OpenAPI 3</span>
+                        <i class="bi bi-file-earmark-code fs-3 text-warning"></i>
+                    </div>
+                    <h2 class="fw-bold mb-3">Swagger 3</h2>
+                    <a th:href="@{/swagger-ui/index.html}" target="_blank" class="btn btn-sm btn-teal">Mở Swagger UI</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $.getJSON('/api/v1/categories', res => $('#statCategories').text((res.data || []).length));
+        $.getJSON('/api/v1/products', res => $('#statProducts').text((res.data || []).length));
+    });
+</script>
+</body>
+</html>
